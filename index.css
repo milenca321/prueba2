@@ -1,0 +1,447 @@
+  
+        /* PALETA DE COLORES EXCLUSIVA PARA ROPA DE VARÓN 
+           Tonos que caracterizan: fuerza, elegancia, urbanidad y contraste */
+        :root {
+            --fondo-grafito: #121212;      /* Negro profundo como base */
+            --acero-metal: #2C2F33;        /* Gris metalizado */
+            --azul-poder: #0A2647;          /* Azul noche/característico */
+            --toque-acero: #4B5563;         /* Acero medio */
+            --contraste-plata: #D1D5DB;     /* Detalles plata */
+            --acento-roble: #9C7E5C;        /* Toque cálido masculino (cuero/madera) */
+            --blanco-roto: #F3F4F6;         /* Fondo claro para secciones */
+            --texto-oscuro: #1F2937;
+            --texto-claro: #F9FAFB;
+            --gris-humo: #374151;
+            --gris-elegante: #E5E7EB;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--blanco-roto);
+            color: var(--texto-oscuro);
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, .logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        /* NAVEGACIÓN CON BOOTSTRAP Y ESTILO PERSONAL */
+        .navbar {
+            background: linear-gradient(135deg, var(--fondo-grafito) 0%, var(--azul-poder) 100%);
+            border-bottom: 3px solid var(--acento-roble);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            padding: 0.8rem 0;
+        }
+
+        .navbar-brand {
+            font-size: 1.9rem;
+            font-weight: 900;
+            color: var(--blanco-roto) !important;
+            letter-spacing: -0.5px;
+            text-transform: uppercase;
+        }
+
+        .navbar-brand span {
+            color: var(--acento-roble);
+            font-weight: 900;
+        }
+
+        .navbar-brand small {
+            font-size: 0.7rem;
+            display: block;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            color: var(--contraste-plata);
+            letter-spacing: 0;
+            text-transform: none;
+        }
+
+        .nav-link {
+            color: var(--blanco-roto) !important;
+            font-weight: 700;
+            margin: 0 0.3rem;
+            transition: all 0.3s ease;
+            border-radius: 30px;
+            padding: 0.5rem 1rem !important;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background-color: var(--acento-roble);
+            color: var(--fondo-grafito) !important;
+            transform: translateY(-2px);
+        }
+
+        /* HERO SECTION CON IMAGEN DE MODA MASCULINA */
+        .hero-section {
+            background: linear-gradient(rgba(18, 18, 18, 0.88), rgba(10, 38, 71, 0.85)), url('https://images.unsplash.com/photo-1617137968427-85924c800c8a?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center 30%;
+            padding: 5rem 0;
+            color: white;
+            border-radius: 0 0 2.5rem 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero-section h2 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            text-shadow: 3px 3px 8px rgba(0,0,0,0.6);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .direccion-card {
+            background-color: rgba(0,0,0,0.7);
+            backdrop-filter: blur(8px);
+            border-left: 5px solid var(--acento-roble);
+            color: white;
+            border-radius: 12px;
+            display: inline-block;
+            padding: 0.7rem 1.8rem;
+            margin-top: 1rem;
+            font-weight: 600;
+        }
+
+        /* SECCIONES TÍTULO */
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--azul-poder);
+            border-left: 6px solid var(--acento-roble);
+            padding-left: 1rem;
+            margin-bottom: 2rem;
+            margin-top: 1rem;
+            text-transform: uppercase;
+        }
+
+        /* CARDS DE PRODUCTOS - DISEÑO MASCULINO */
+        .product-card {
+            border: none;
+            border-radius: 1.2rem;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background: white;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.05);
+            height: 100%;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 35px rgba(0,0,0,0.15);
+        }
+
+        .product-card img {
+            height: 260px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+            background-color: #e2e8f0;
+        }
+
+        .product-card:hover img {
+            transform: scale(1.02);
+        }
+
+        .price {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--azul-poder);
+            margin-top: 0.5rem;
+        }
+
+        .btn-outline-urban {
+            border: 2px solid var(--azul-poder);
+            color: var(--azul-poder);
+            background: transparent;
+            border-radius: 40px;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+
+        .btn-outline-urban:hover {
+            background: var(--azul-poder);
+            color: white;
+        }
+
+        /* LISTA DE SERVICIOS CON ICONOS */
+        .servicios-list-custom {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .servicios-list-custom li {
+            padding: 0.9rem 0;
+            border-bottom: 1px solid #D1D5DB;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.05rem;
+            font-weight: 500;
+        }
+
+        .servicios-list-custom li i {
+            width: 38px;
+            color: var(--acento-roble);
+            font-size: 1.5rem;
+        }
+
+        /* TABLA MEJORADA CON BOOTSTRAP */
+        .table-custom {
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .table-custom thead {
+            background: var(--azul-poder);
+            color: white;
+            font-weight: 700;
+        }
+
+        .table-custom th, .table-custom td {
+            padding: 1rem;
+            vertical-align: middle;
+        }
+
+        /* FORMULARIO */
+        .form-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+            border-top: 5px solid var(--acento-roble);
+        }
+
+        .btn-urban {
+            background-color: var(--azul-poder);
+            border: none;
+            padding: 0.75rem 2rem;
+            font-weight: 700;
+            border-radius: 50px;
+            transition: all 0.3s;
+            color: white;
+            text-transform: uppercase;
+        }
+
+        .btn-urban:hover {
+            background-color: var(--acento-roble);
+            transform: scale(1.02);
+            color: var(--fondo-grafito);
+        }
+
+        /* FOOTER OSCURO */
+        footer {
+            background: var(--fondo-grafito);
+            color: #D1D5DB;
+            padding: 2rem 0;
+            margin-top: 3rem;
+            border-top: 3px solid var(--acento-roble);
+        }
+
+        .social-icons a {
+            color: #D1D5DB;
+            font-size: 1.5rem;
+            margin: 0 0.75rem;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: var(--acento-roble);
+        }
+
+        @media (max-width: 768px) {
+            .hero-section h2 {
+                font-size: 2rem;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+            .navbar-brand {
+                font-size: 1.3rem;
+            }
+        }
+        
+        .inline-link {
+            color: var(--acento-roble);
+            font-weight: 700;
+            text-decoration: none;
+            border-bottom: 1px dashed var(--acento-roble);
+        }
+        .inline-link:hover {
+            color: var(--azul-poder);
+        }
+        
+        .badge-local {
+            background-color: var(--acento-roble);
+            color: var(--fondo-grafito);
+            font-weight: 700;
+            padding: 0.3rem 0.8rem;
+            border-radius: 30px;
+        }
+        
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25D366;
+            color: white;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 55px;
+            font-size: 28px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background-color: #128C7E;
+            color: white;
+        }
+  
+    /* Fondo de la sección */
+    #contacto {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        padding: 50px 0;
+        border-radius: 20px;
+    }
+    
+    /* Tarjeta del formulario */
+    .form-card {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        border-top: 4px solid #9C7E5C;
+    }
+    
+    /* Título */
+    .section-title {
+        color: #2C2F33;
+        text-align: center;
+        margin-bottom: 30px;
+        font-weight: bold;
+    }
+    
+    /* Botón personalizado */
+    .btn-urban {
+        background: linear-gradient(135deg, #faa4da 0%, #082038 100%);
+        color: #9C7E5C;
+        border: none;
+        padding: 12px 30px;
+        font-weight: bold;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-urban:hover {
+        background: linear-gradient(135deg, #9C7E5C 0%, #7a5f42 100%);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(156,126,92,0.3);
+    }
+    
+    /* Inputs */
+    .form-control {
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        transition: all 0.3s;
+    }
+    
+    .form-control:focus {
+        border-color: #9C7E5C;
+        box-shadow: 0 0 0 0.2rem rgba(156,126,92,0.25);
+    }
+    
+    /* Labels */
+    .form-label {
+        color: #b4098c;
+    }
+    
+    /* Línea separadora */
+    .form-card hr {
+        border-top: 2px solid #9C7E5C;
+        opacity: 0.3;
+    }
+
+        #inicio {
+        position: relative;
+        overflow: hidden;
+        min-height: 100vh;
+        background: transparent; /* Sin fondo azul */
+    }
+    
+    .video-background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        background: transparent; /* Sin fondo azul */
+    }
+    
+    #bg-video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        background: transparent; /* Sin fondo azul */
+    }
+    
+    /* Si el video no carga, color negro en vez de azul */
+    video {
+        background-color: #000000; /* Negro puro */
+    }
+    
+    .hero-section {
+        position: relative;
+        z-index: 2;
+        padding: 100px 0;
+        background: transparent !important; /* Forzar sin fondo azul */
+    }
+    
+    .overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(52, 49, 57, 0.5); /* Capa oscura opcional */
+        z-index: 1;
+    }
+      .btn-maps-encuadrado {
+        display: inline-block;
+        background: #0A2647;  /* Color de fondo */
+        color: white;          /* Color del texto */
+        padding: 12px 30px;    /* Espaciado interno (ancho y alto) */
+        text-decoration: none; /* Quita subrayado */
+        border-radius: 50px;   /* Bordes redondeados */
+        font-weight: bold;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        border: 2px solid white; /* Borde blanco */
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    
+    .btn-maps-encuadrado:hover {
+        background: #9C7E5C;
+        transform: scale(1.05);
+        box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+    }
+    
+    /* Contenedor para centrarlo */
+    .maps-wrapper {
+        text-align: center;
+        margin: 20px 0;
+    }

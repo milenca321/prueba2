@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Urban Man - Ropa de varón con estilo moderno y audaz. Prendas de alta calidad para el hombre contemporáneo en La Paz.">
+    <meta name="keywords" content="ropa de varón, moda masculina, La Paz, ropa urbana, jeans, camisas, chaquetas">
+    <meta name="author" content="Urban Man">
+    <title>Estilo</title>
+    <link rel="stylesheet" href="index.css">
+    <!-- Bootstrap 5 CSS + Icons + Google Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Estilos adicionales para la galería de Chompas */
+        .gallery-img {
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-radius: 10px;
+        }
+        
+        .gallery-img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        .modal-img {
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .badge-new {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff6b6b;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            z-index: 1;
+        }
+        
+        .chompa-color {
+            display: inline-block;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            margin: 0 5px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.2s;
+        }
+        
+        .chompa-color:hover {
+            transform: scale(1.2);
+            border-color: white;
+        }
+        
+        .color-negro { background-color: #1a1a1a; }
+        .color-verde { background-color: #2d5a27; }
+        .color-azul { background-color: #1e3a5f; }
+        .color-cafe { background-color: #6b4423; }
+        .color-blanco { background-color: #f5f5f5; border: 1px solid #ccc; }
+        .color-gris { background-color: #808080; }
+    </style>
+</head>
+<body>
+
+    <!-- WhatsApp flotante para pedidos y consultas de ropa -->
+    <a href="https://api.whatsapp.com/send?phone=59160122126&text=Hola!%20Quiero%20consultar%20sobre%20ropa%20de%20var%C3%B3n%20Look%26Outfit" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Barra de navegación con Bootstrap -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+            LOOK  <span>&</span>OUTFIT<span>MAN</span>
+                <small>Ropa de Varón</small>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav"> 
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#productos">Colección</a></li>
+                    <!-- <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li> -->
+                    <li class="nav-item"><a class="nav-link" href="#horarios">Guía detalles</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                    <li class="nav-item"><a class="nav-link" href="https://www.tiktok.com/@importadechina_cg/video/7494312119798877486?is_from_webapp=1&sender_device=pc" target="_blank"><i class="fab fa-tiktok"></i> @Tiktok</a></li> 
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+
+    <main>
+        <!-- Sección Inicio / Hero con enfoque de moda masculina -->
+        <section id="inicio">
+            <div class="video-background">
+                <video autoplay muted loop id="bg-video">
+                    <source src="VIDEO11.mp4" type="video/mp4">
+                </video>
+            </div>
+            <div class="overlay"></div>
+            <div class="hero-section text-center">
+                <div class="container">
+                    <h2 class="display-4 fw-bold">🔥 ROPA DE VARÓN</h2>
+                    <p class="lead mt-3 mx-auto" style="max-width: 700px;">Prendas con carácter, tejidos premium y diseños que marcan tendencia. Encuentra tu estilo en nuestra tienda física o pedí online con envíos a toda La Paz.</p>
+                    
+                    <div class="direccion-card mt-4">
+                        <i class="fas fa-map-marker-alt me-2"></i> Galería Central, Calle San Jose #456, Alto Lima, El Alto
+                    </div>
+                    
+                    <div class="maps-wrapper">
+                        <a href="https://www.google.com/maps/place/Instituto+CEA+Santa+Rita+-+El+Alto/@-16.4814812,-68.1886833,15z/data=!4m10!1m2!2m1!1ssanta+rita+el+alto+avenida+castillo+!3m6!1s0x915edfda52be1b5b:0x1da200b5fa12f6fb!8m2!3d-16.4814832!4d-68.1759357!15sCiNzYW50YSByaXRhIGVsIGFsdG8gYXZlbmlkYSBjYXN0aWxsb5IBEGVkdWNhdGlvbl9jZW50ZXLgAQA!16s%2Fg%2F1w456p4m?entry=ttu&g_ep=EgoyMDI2MDQxNC4wIKXMDSoASAFQAw%3D%3D" 
+                           target="_blank" 
+                           class="btn-maps-encuadrado">
+                            <i class="fas fa-map-marker-alt me-2"></i> Ver tienda en Google Maps
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section> 
+
+        <!-- Sección de productos: colección masculina -->
+        <div class="container" id="productos">
+            <h2 class="section-title"><i class="fas fa-tshirt me-2"></i> Colección Especial · Hombre</h2>
+            <div class="row g-4">
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="card product-card h-100">
+                        <img src="https://placehold.co/600x400/2C2F33/9C7E5C?text=Chaquetas&font=montserrat" class="card-img-top" alt="Chaqueta de cuero sintético color negro y detalles metálicos">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Chaquetas</h5>
+                            <p class="card-text">Cuero ecológico, cierres metálicos, forro acolchado. Ideal para look ideal.</p>
+                            <div class="price">Bs. 250</div>
+                            <button class="btn btn-outline-urban w-100 mt-2" data-bs-toggle="modal" data-bs-target="#chompasGaleriaModal">
+                                <i class="fas fa-images me-2"></i>Ver galería
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PRODUCTO CHOMPAS - Con galería de fotos -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card product-card h-100 position-relative">
+                        <span class="badge-new">🔥 Nueva Colección</span>
+                        <img src="https://placehold.co/600x400/0A2647/D1D5DB?text=Chompas&font=montserrat" class="card-img-top" alt="Chompas">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Chompas Premium</h5>
+                            <p class="card-text">Corte moderno, lana merino, disponible en 6 colores. Abrigo y estilo.</p>
+                            <div class="price">Bs. 189</div>
+                            <!-- Botón que abre el modal EXCLUSIVO para Chompas -->
+                            <button class="btn btn-outline-urban w-100 mt-2" data-bs-toggle="modal" data-bs-target="#chompasGaleriaModal">
+                                <i class="fas fa-images me-2"></i>Ver galería
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="card product-card h-100">
+                        <img src="https://placehold.co/600x400/4B5563/F3F4F6?text=Sudaderas&font=montserrat" class="card-img-top" alt="Polera de manga larga color gris acero">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Sudaderas</h5>
+                            <p class="card-text">Algodón peinado, diseño holgado, detalle moderno.</p>
+                            <div class="price">Bs. 99</div>
+ <button class="btn btn-outline-urban w-100 mt-2" data-bs-toggle="modal" data-bs-target="#chompasGaleriaModal">
+                                <i class="fas fa-images me-2"></i>Ver galería
+                            </button>                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="card product-card h-100">
+                        <img src="https://placehold.co/600x400/9C7E5C/121212?text=Cuero...&font=montserrat" class="card-img-top" alt="Cinturón de cuero marrón roble con hebilla metálica">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Cinturón & Metal</h5>
+                            <p class="card-text">Cuero genuino, hebilla cepillada. El toque cálido masculino.</p>
+                            <div class="price">Bs. 200</div>
+                           <button class="btn btn-outline-urban w-100 mt-2" data-bs-toggle="modal" data-bs-target="#chompasGaleriaModal">
+                                <i class="fas fa-images me-2"></i>Ver galería
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <!-- <div class="row g-4 mt-2">
+                <div class="col-md-6 col-lg-3">
+                    <div class="card product-card h-100">
+                        <img src="https://placehold.co/600x400/1F2937/9C7E5C?text=Botas+Urbanas&font=montserrat" class="card-img-top" alt="Botas estilo workwear con suela gruesa">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Botas Urban Shield</h5>
+                            <p class="card-text">Cuero sintético, suela antideslizante, acentos en gamuza.</p>
+                            <div class="price">Bs. 349</div>
+                            <button class="btn btn-outline-urban w-100 mt-2">Ver más</button>
+                        </div>
+                    </div>
+                </div>
+            </div> -->
+        </div>
+
+        <!-- ============================================ -->
+        <!-- MODAL EXCLUSIVO PARA CHOMPAS - GALERÍA DE FOTOS -->
+        <!-- ============================================ -->
+        <d iv class="modal fade" id="chompasGaleriaModal" tabindex="-1" aria-labelledby="chompasGaleriaLabel" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered">
+                <div class="modal-content bg-dark text-white">
+                    <div class="modal-header border-bottom border-secondary">
+                        <div>
+                            <h3 class="modal-title fw-bold" id="chompasGaleriaLabel">
+                                <i class="fas fa-tshirt me-2" style="color: #9C7E5C;"></i>
+                                Chompas Premium - Galería Completa
+                            </h3>
+                            <p class="text-muted mb-0 mt-1">Explora todos los modelos, colores y detalles</p>
+                        </div>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    
+                    <div class="modal-body">
+                        <!-- Galería principal de imágenes -->
+                        <div class="row g-3 mb-4">
+                            <div class="col-12">
+                                <h5 class="mb-3"><i class="fas fa-image me-2"></i>Modelos destacados</h5>
+                            </div>
+                            
+                            <!-- Foto 1 -->
+                            <div class="col-md-4">
+                                <div class="position-relative">
+                                    <img src="5.jpg" 
+                                         class="img-fluid rounded gallery-img w-100" 
+                                         alt="Chompa color negro"
+                                         onclick="abrirImagenGrande(this.src)"
+                                         style="height: 250px; object-fit: cover;">
+                                    <div class="mt-2 text-center">
+                                        <small class="text-muted">Negro Grafito</small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Foto 2 -->
+                            <div class="col-md-4">
+                                <div class="position-relative">
+                                    <img src="7.jpg" 
+                                         class="img-fluid rounded gallery-img w-100" 
+                                         alt="Chompa color verde militar"
+                                         onclick="abrirImagenGrande(this.src)"
+                                         style="height: 250px; object-fit: cover;">
+                                    <div class="mt-2 text-center">
+                                        <small class="text-muted">Verde Militar</small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Foto 3 -->
+                            <div class="col-md-4">
+                                <div class="position-relative">
+                                    <img src="8.jpg" 
+                                         class="img-fluid rounded gallery-img w-100" 
+                                         alt="Chompa color azul noche"
+                                         onclick="abrirImagenGrande(this.src)"
+                                         style="height: 250px; object-fit: cover;">
+                                    <div class="mt-2 text-center">
+                                        <small class="text-muted">Azul Noche</small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Foto 4 -->
+                            <div class="col-md-4">
+                                <div class="position-relative">
+                                    <img src="9.jpg" 
+                                         class="img-fluid rounded gallery-img w-100" 
+                                         alt="Chompa color café roble"
+                                         onclick="abrirImagenGrande(this.src)"
+                                         style="height: 250px; object-fit: cover;">
+                                    <div class="mt-2 text-center">
+                                        <small class="text-muted">Café Roble</small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Foto 5 -->
+                            <div class="col-md-4">
+                                <div class="position-relative">
+                                    <img src="3.jpg" 
+                                         class="img-fluid rounded gallery-img w-100" 
+                                         alt="Chompa color blanco"
+                                         onclick="abrirImagenGrande(this.src)"
+                                         style="height: 250px; object-fit: cover;">
+                                    <div class="mt-2 text-center">
+                                        <small class="text-muted">Blanco Perlado</small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Foto 6 -->
+                            <div class="col-md-4">
+                                <div class="position-relative">
+                                    <img src="2.jpg" 
+                                         class="img-fluid rounded gallery-img w-100" 
+                                         alt="Chompa color gris acero"
+                                         onclick="abrirImagenGrande(this.src)"
+                                         style="height: 250px; object-fit: cover;">
+                                    <div class="mt-2 text-center">
+                                        <small class="text-muted">Gris Acero</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Sección de detalles adicionales -->
+                        <div class="row mt-4 pt-3 border-top border-secondary">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-palette me-2"></i>Colores disponibles</h5>
+                                <div class="mt-2">
+                                    <span class="chompa-color color-negro" title="Negro"></span>
+                                    <span class="chompa-color color-verde" title="Verde Militar"></span>
+                                    <span class="chompa-color color-azul" title="Azul Noche"></span>
+                                    <span class="chompa-color color-cafe" title="Café Roble"></span>
+                                    <span class="chompa-color color-blanco" title="Blanco Perlado"></span>
+                                    <span class="chompa-color color-gris" title="Gris Acero"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-ruler-combined me-2"></i>Tallas disponibles</h5>
+                                <div class="mt-2">
+                                    <span class="badge bg-secondary me-1">S</span>
+                                    <span class="badge bg-secondary me-1">M</span>
+                                    <span class="badge bg-secondary me-1">L</span>
+                                    <span class="badge bg-secondary me-1">XL</span>
+                                    <span class="badge bg-secondary me-1">XXL</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <div class="alert alert-secondary bg-dark text-white border-secondary">
+                                    <i class="fas fa-tag me-2"></i>
+                                    <strong>Oferta especial:</strong> Lleva 2 chompas y obtén 10% de descuento | Envíos gratis
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="modal-footer border-top border-secondary">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                        <a href="https://api.whatsapp.com/send?phone=59160122126&text=Hola!%20Quiero%20consultar%20sobre%20ropa%20de%20var%C3%B3n%20Look%26Outfit" 
+                           class="btn btn-success" 
+                           target="_blank">
+                            <i class="fab fa-whatsapp me-2"></i>Consultar por WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal para ver imagen en tamaño completo -->
+        <div class="modal fade" id="imagenGrandeModal" tabindex="-1">
+            <div class="modal-dialog modal-xl modal-dialog-centered">
+                <div class="modal-content bg-transparent border-0">
+                    <div class="modal-body text-center p-0">
+                        <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-3" style="z-index: 9999;" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <img id="imagenGrande" src="" class="img-fluid rounded" style="max-height: 85vh; width: auto; margin: 0 auto;">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+
+            <!-- Tabla de guía de talles -->
+        <div class="container mt-5" id="horarios">
+            <h2 class="section-title"><i class="fas fa-chart-simple me-2"></i> Guía de Tallas & Prendas</h2>
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <div class="table-responsive">
+                        <table class="table table-custom table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Prenda</th>
+                                    <th>Detalle estrella</th>
+                                    <th>Precio (Bs.)</th>
+                                    <th>Talles disponibles</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Chaquetas</strong></td>
+                                    <td>Color Negro, Verde, Azul, Cafe, blanco, Gris</td>
+                                    <td class="fw-bold">200 Bs.</td>
+                                    <td>S, M, L, XL</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Chompas</strong></td>
+                                    <td>Color Negro, Verde, Azul, Cafe, blanco, Gris</td>
+                                    <td class="fw-bold">189 Bs.</td>
+                                    <td>Todas las Tallas</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Polera Acero</strong></td>
+                                    <td>Algodón premium, cuello redondo</td>
+                                    <td class="fw-bold">99 Bs.</td>
+                                    <td>S, M, L, XL, XXL</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Camisas</strong></td>
+                                    <td>Lino y algodón, mangas largas</td>
+                                    <td class="fw-bold">159 Bs.</td>
+                                    <td>M, L, XL</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- <div class="alert alert-dark mt-2 bg-dark bg-opacity-10 border-0">
+                        <i class="fas fa-info-circle"></i> *Horario de tienda: Lunes a Sábado 10:00 a 20:00 hrs. Domingos atención con cita previa.
+                    </div> -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Formulario de contacto -->
+        <div class="container mt-5" id="contacto">
+            <h2 class="section-title"><i class="fas fa-envelope-open-text me-2"></i> Contactanos</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="form-card">
+                        <form action="#" method="post">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="nombre" class="form-label fw-semibold">Nombre completo *</label>
+                                    <input type="text" class="form-control" id="nombre" name="nombre" placeholder="Ej: Sebastián Vargas" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="email" class="form-label fw-semibold">Correo electrónico *</label>
+                                    <input type="email" class="form-control" id="email" name="email" placeholder="tucorreo@ejemplo.com" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="telefono" class="form-label fw-semibold">Teléfono / WhatsApp</label>
+                                    <input type="tel" class="form-control" id="telefono" name="telefono" placeholder="6XXXXXXX">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="asunto" class="form-label fw-semibold">Asunto</label>
+                                    <input type="text" class="form-control" id="asunto" placeholder="Consulta sobre talles / Pedido">
+                                </div>
+                                <div class="col-12">
+                                    <label for="mensaje" class="form-label fw-semibold">Mensaje *</label>
+                                    <textarea class="form-control" id="mensaje" name="mensaje" rows="4" placeholder="¿Necesitas asesoría de estilo, disponibilidad de prenda o envío?" required></textarea>
+                                </div>
+                                <div class="col-12 text-center mt-3">
+                                    <button type="submit" class="btn btn-urban"><i class="fas fa-paper-plane me-2"></i> Enviar mensaje</button>
+                                </div>
+                            </div>
+                        </form>
+                        <hr class="my-4">
+                        <div class="text-center">
+                            <p><i class="fas fa-store"></i> 📍 Tienda física: Galería Central, - Calle San Jose #456, Alto Lima, El Alto· <strong>VentasLook&OutfitMan</strong> · 📞 +591 60122126</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row align-items-center text-center text-md-start">
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <h5 class="fw-bold">LOOK<span style="color: #9C7E5C;">&</span>OUTFIT<span style="color: #9C7E5C;">MAN</span></h5>
+                    <p class="small">“Viste con carácter, Empoderate”</p>
+                </div>
+                <div class="col-md-4 mb-3 mb-md-0 text-center">
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/groups/937638815181180" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.tiktok.com/@importadechina_cg/video/7494312119798877486?is_from_webapp=1&sender_device=pc" target="_blank"><i class="fab fa-tiktok"></i></a>
+                        <a href="#"><i class="fas fa-shield-alt"></i> Privacidad</a>
+                    </div>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p class="small">El Alto, La Paz - Bolivia | Envíos a todo Bolivia</p>
+                    <p>@Milencapatty</p>
+                </div>
+            </div>
+            <div class="text-center mt-3 small border-top border-secondary pt-3">
+                Precios en Bolivianos (Bs.) - Aceptamos todos los medios de pago | Cambios garantizados
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Función para abrir imagen en grande
+        function abrirImagenGrande(src) {
+            document.getElementById('imagenGrande').src = src;
+            new bootstrap.Modal(document.getElementById('imagenGrandeModal')).show();
+        }
+        
+        // Scroll active link
+        document.addEventListener("DOMContentLoaded", function() {
+            const navLinks = document.querySelectorAll(".navbar-nav .nav-link");
+            const sections = document.querySelectorAll("section[id]");
+            window.addEventListener("scroll", () => {
+                let current = "";
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 100;
+                    const sectionHeight = section.clientHeight;
+                    if (pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight) {
+                        current = section.getAttribute("id");
+                    }
+                });
+                navLinks.forEach(link => {
+                    link.classList.remove("active");
+                    if (link.getAttribute("href") === `#${current}`) {
+                        link.classList.add("active");
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
